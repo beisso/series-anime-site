@@ -1,9 +1,9 @@
-# Series & Anime — página pública
+# TrackArc — página pública
 
-Página estática de apresentação do **Series & Anime**, um aplicativo para descobrir, organizar e acompanhar séries e animes.
+Página estática de apresentação do **TrackArc**, um aplicativo para descobrir, organizar e acompanhar séries e animes.
 
 - **Status:** em desenvolvimento.
-- **Plataforma inicial:** Android.
+- **Plataforma inicial:** Android, com versão para iOS planejada.
 - **Download:** ainda não disponível.
 
 A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não usa APIs, banco de dados, rastreamento ou serviços externos. Este repositório **não contém o código do aplicativo**.
@@ -14,7 +14,10 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 |---|---|
 | `index.html` | Página em português |
 | `styles.css` | Estilos (temas claro e escuro) |
-| `assets/favicon.svg` | Ícone da página |
+| `assets/trackarc-icon.png` | Ícone oficial do aplicativo |
+| `assets/trackarc-favicon.png` | Ícone da aba do navegador |
+| `privacidade.html` | Política de Privacidade |
+| `termos.html` | Termos de Uso |
 | `assets/tmdb-logo.svg` | Logotipo oficial do TMDB ("Primary short (blue)"), arquivo original sem modificação, obtido em https://www.themoviedb.org/about/logos-attribution |
 | `.nojekyll` | Publica os arquivos sem processamento do Jekyll |
 
