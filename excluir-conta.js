@@ -25,7 +25,7 @@
   var PAGE_URL = location.origin + location.pathname;
   var VERIFIER_KEY = 'trackarc.deleteAccount.pkce';
   var VERIFIER_MAX_AGE_MS = 60 * 60 * 1000;
-  var TIMEOUT_MS = 20000;
+  var TIMEOUT_MS = typeof config.timeoutMs === 'number' && config.timeoutMs > 0 ? config.timeoutMs : 20000;
   var session = null; // { token, email } — só em memória
 
   if (config.environment !== 'production') $('preview').hidden = false;
@@ -52,21 +52,28 @@
     return h;
   }
 
+  /*
+   * Requisição com um prazo que cobre TUDO: conexão, cabeçalhos e leitura do corpo. Se a conexão cair ou o prazo
+   * acabar em qualquer ponto, inclusive depois dos cabeçalhos, devolve { status: 0 } ("sem resposta conclusiva").
+   * A promessa nunca fica pendurada nem é rejeitada.
+   */
   function request(url, options) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
     options.signal = controller.signal;
-    return fetch(url, options).then(function (res) {
-      clearTimeout(timer);
-      return res.text().then(function (text) {
-        var body = null;
-        try { body = text ? JSON.parse(text) : null; } catch (e) { body = null; }
-        return { status: res.status, body: body };
+    return fetch(url, options)
+      .then(function (res) {
+        return res.text().then(function (text) {
+          var body = null;
+          try { body = text ? JSON.parse(text) : null; } catch (e) { body = null; }
+          return { status: res.status, body: body };
+        });
+      })
+      .catch(function () { return { status: 0, body: null }; })
+      .then(function (result) {
+        clearTimeout(timer);
+        return result;
       });
-    }, function () {
-      clearTimeout(timer);
-      return { status: 0, body: null };
-    });
   }
 
   // --- PKCE -------------------------------------------------------------------------------------------------------
@@ -212,21 +219,28 @@
     }).then(function (res) {
       var status = res.body && res.body.status;
       if (res.status === 200 && (status === 'deleted' || status === 'already_deleted')) return true;
-      if (res.status === 0 || res.status === 401 || res.status >= 500) {
+      // Sem resposta conclusiva (conexão caiu, inclusive depois dos cabeçalhos; prazo; 401; 5xx; 200 sem corpo
+      // válido): pergunta ao Auth se a conta ainda existe.
+      if (res.status === 0 || res.status === 401 || res.status >= 500 || res.status === 200) {
         return accountGone(token).then(function (gone) { return gone || res; });
       }
       return res;
     }).then(function (result) {
       if (result === true) { done(); return; }
-      button.textContent = 'Tentar de novo';
-      button.disabled = !$('ack').checked;
       if (result.status === 401) {
         say($('delete-msg'), 'error', 'A confirmação expirou. Use "Usar outra conta" e peça um novo link.');
-      } else if (result.status === 0 || result.status >= 500) {
+      } else if (result.status === 0 || result.status >= 500 || result.status === 200) {
         say($('delete-msg'), 'warn', 'Não foi possível confirmar a exclusão. Verifique a conexão e tente de novo; repetir é seguro.');
       } else {
         say($('delete-msg'), 'error', 'O pedido foi recusado. Atualize a página e tente de novo.');
       }
+    }).catch(function () {
+      say($('delete-msg'), 'warn', 'Não foi possível confirmar a exclusão. Verifique a conexão e tente de novo; repetir é seguro.');
+    }).then(function () {
+      // Nunca fica em "Excluindo…": ou a tela de concluída, ou o botão volta para repetir.
+      if (!$('step-done').hidden) return;
+      button.textContent = 'Tentar de novo';
+      button.disabled = !$('ack').checked;
     });
   });
 

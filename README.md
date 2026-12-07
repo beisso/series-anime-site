@@ -21,6 +21,7 @@ A página usa HTML e CSS estáticos, publicados pelo GitHub Pages, sem rastreame
 | `assets/tmdb-logo.svg` | Logotipo oficial do TMDB ("Primary short (blue)"), arquivo original sem modificação, obtido em https://www.themoviedb.org/about/logos-attribution |
 | `excluir-conta.html` | Exclusão de conta sem o app (link por e-mail, sem criar conta) |
 | `excluir-conta.js` | Lógica da página, sem bibliotecas externas |
+| `tests/excluir-conta.test.cjs` | Prova da página em Chromium headless, com Auth e função simulados (`node tests/excluir-conta.test.cjs`, precisa do `playwright`) |
 | `excluir-conta.config.js` | URL do projeto e chave publicável. **Hoje: prévia ligada ao DEV** |
 | `.nojekyll` | Publica os arquivos sem processamento do Jekyll |
 

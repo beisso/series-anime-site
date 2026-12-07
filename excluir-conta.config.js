@@ -10,4 +10,6 @@ window.TRACKARC_DELETE_CONFIG = Object.freeze({
   supabaseUrl: 'https://lsfehgvbwihrqsnehuad.supabase.co',
   publishableKey: 'sb_publishable_pZZawZG4ckwyU5IBlDSiwA__NGrlpAD',
   supportEmail: 'contato.seriesanime@gmail.com',
+  // Prazo de cada requisição, do envio até o fim da leitura da resposta.
+  timeoutMs: 20000,
 });
