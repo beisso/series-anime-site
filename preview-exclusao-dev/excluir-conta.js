@@ -137,7 +137,7 @@
       });
     }).then(function (res) {
       if (res.status === 429) {
-        say($('verify-msg'), 'warn', 'Muitos pedidos seguidos. Aguarde um minuto e tente de novo.');
+        say($('verify-msg'), 'warn', 'O envio de e-mails está temporariamente limitado. Aguarde e tente novamente mais tarde.');
       } else if (res.status === 0) {
         say($('verify-msg'), 'error', 'Sem conexão com o servidor. Tente de novo.');
       } else {
