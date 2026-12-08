@@ -14,8 +14,16 @@
 
   var config = window.TRACKARC_DELETE_CONFIG;
   var $ = function (id) { return document.getElementById(id); };
+  // Projeto Supabase de desenvolvimento. A versão da loja usa outro projeto (PROD): uma configuração de produção que
+  // aponte para o DEV excluiria contas do lugar errado, então a página se recusa a funcionar.
+  var DEV_SUPABASE_REF = 'lsfehgvbwihrqsnehuad';
   if (!config || !config.supabaseUrl || !config.publishableKey) {
     say($('verify-msg'), 'error', 'Página sem configuração. Peça a exclusão pelo e-mail de contato.');
+    $('email-send').disabled = true;
+    return;
+  }
+  if (config.environment === 'production' && config.supabaseUrl.indexOf(DEV_SUPABASE_REF) !== -1) {
+    say($('verify-msg'), 'error', 'Página configurada de forma incorreta. Peça a exclusão pelo e-mail de contato.');
     $('email-send').disabled = true;
     return;
   }

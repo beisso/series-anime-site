@@ -20,10 +20,12 @@ const ok = (c, m) => (c ? (pass++, console.log('PASS ' + m)) : fail(m));
   async function scenario(name, handlers, steps, opts = {}) {
     const ctx = await browser.newContext(); const page = await ctx.newPage();
     if (opts.initScript) await page.addInitScript(opts.initScript);
-    if (opts.timeoutMs) {
+    if (opts.timeoutMs || opts.environment) {
       await page.route('**/excluir-conta.config.js', async (route) => {
-        const original = fs.readFileSync(path.join(ROOT, 'excluir-conta.config.js'), 'utf8');
-        await route.fulfill({ contentType: 'text/javascript', body: original.replace(/timeoutMs: \d+/, 'timeoutMs: ' + opts.timeoutMs) });
+        let body = fs.readFileSync(path.join(ROOT, 'excluir-conta.config.js'), 'utf8');
+        if (opts.timeoutMs) body = body.replace(/timeoutMs: \d+/, 'timeoutMs: ' + opts.timeoutMs);
+        if (opts.environment) body = body.replace(/environment: '[a-z]+'/, "environment: '" + opts.environment + "'");
+        await route.fulfill({ contentType: 'text/javascript', body });
       });
     }
     const calls = []; const errors = [];
@@ -162,6 +164,37 @@ const ok = (c, m) => (c ? (pass++, console.log('PASS ' + m)) : fail(m));
     ok((await page.textContent('#delete')) === 'Tentar de novo', 'corpo que nunca termina: sai de "Excluindo…"');
     ok(await page.evaluate(() => window.__deleteCalls) === 1, 'uma única chamada à função');
   }, { initScript: brokenBody('hang'), timeoutMs: 300 });
+
+  // 9. Trava: configuração de produção apontando para o Supabase DEV não funciona (nenhuma chamada sai).
+  await scenario('producao-com-dev', {}, async (page, calls) => {
+    await page.goto(PAGE);
+    ok((await text(page)).includes('Página configurada de forma incorreta') && await page.isDisabled('#email-send'), 'produção + DEV: página travada');
+    ok(await page.isHidden('#preview'), 'produção: sem aviso de prévia');
+    await page.goto(PAGE + '?code=c');
+    ok(calls.length === 0, 'produção + DEV: nenhuma chamada ao Supabase');
+  }, { environment: 'production' });
+
+  // 10. Links da página nas três páginas do site, no rodapé e nos textos.
+  await scenario('links', {}, async (page) => {
+    for (const [file, anchors] of [['index.html', ['excluir-conta.html']], ['privacidade.html', ['excluir-conta.html']], ['termos.html', ['excluir-conta.html', 'privacidade.html#exclusao']]]) {
+      await page.goto('http://localhost:8765/' + file);
+      const hrefs = await page.$$eval('a', (as) => as.map((a) => a.getAttribute('href')));
+      for (const anchor of anchors) ok(hrefs.includes(anchor), `${file}: link para ${anchor}`);
+      const footer = await page.$$eval('footer a', (as) => as.map((a) => a.getAttribute('href')));
+      ok(footer.includes('excluir-conta.html'), `${file}: rodapé com "Excluir conta"`);
+    }
+    await page.goto('http://localhost:8765/privacidade.html');
+    ok(!!(await page.$('#exclusao')), 'privacidade.html: seção #exclusao');
+    await page.goto('http://localhost:8765/termos.html');
+    ok(!!(await page.$('#encerramento')), 'termos.html: seção #encerramento');
+    await page.goto(PAGE);
+    const support = await page.getAttribute('#support-link', 'href');
+    ok(support === 'mailto:contato.seriesanime@gmail.com', 'excluir-conta.html: e-mail de suporte real');
+    for (const target of ['privacidade.html', 'termos.html', 'index.html', 'excluir-conta.html']) {
+      const res = await page.goto('http://localhost:8765/' + target);
+      ok(res && res.status() === 200, `link interno responde: ${target}`);
+    }
+  });
 
   await browser.close(); server.close();
   console.log(`${pass} verificações`);
