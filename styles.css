@@ -406,6 +406,43 @@ h2 {
   padding-inline-start: 1.5rem;
 }
 
+.legal-page ol {
+  padding-inline-start: 1.5rem;
+}
+
+.account-request {
+  margin-block: 2rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.account-request h2 {
+  margin-block-start: 0;
+}
+
+.request-button {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.8rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-action);
+  color: var(--on-brand);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.request-button:hover {
+  text-decoration: underline;
+}
+
+.request-help {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
 .legal-page li + li {
   margin-block-start: 0.75rem;
 }
@@ -415,3 +452,4 @@ h2 {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
 }
+

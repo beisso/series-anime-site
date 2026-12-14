@@ -18,6 +18,8 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 | `assets/trackarc-favicon.png` | Ícone da aba do navegador |
 | `privacidade.html` | Política de Privacidade |
 | `termos.html` | Termos de Uso |
+| `excluir-conta.html` | Solicitação pública de exclusão por e-mail, sem instalar o app |
+| `docs/retencao-e-exclusao.md` | Procedimento manual de atendimento e descarte |
 | `assets/tmdb-logo.svg` | Logotipo oficial do TMDB ("Primary short (blue)"), arquivo original sem modificação, obtido em https://www.themoviedb.org/about/logos-attribution |
 | `.nojekyll` | Publica os arquivos sem processamento do Jekyll |
 
@@ -26,3 +28,13 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 Os dados e as imagens de séries e animes do aplicativo serão fornecidos pelo [TMDB](https://www.themoviedb.org).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Publicação de 14/12/2026
+
+- As páginas públicas de política, termos e exclusão refletem o AAB PROD 17 (anúncios e alertas off; Billing habilitado para testes).
+- A exclusão pública usa solicitação por e-mail. O link mailto apenas abre o editor; não envia mensagem nem exclui dados automaticamente.
+- Essa página não usa chaves do Supabase, não cria sessão nem exige mudança de redirect/CORS/SMTP. A prévia antiga e o PR #1 continuam separados; não foram mesclados.
+- O canal de exclusão é aceito pela política da Google Play: https://support.google.com/googleplay/android-developer/answer/13327111
+- Os prazos de descarte são procedimentos manuais: publicar a política não cria jobs. Ver docs/retencao-e-exclusao.md.
+- Deploy: GitHub Pages a partir da main; domínio trackarc.com.br e arquivos de identidade visual preservados.
+
