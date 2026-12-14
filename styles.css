@@ -415,3 +415,101 @@ h2 {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
 }
+
+/* Excluir conta (excluir-conta.html) */
+.delete-card {
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.delete-form label {
+  display: block;
+  margin-block: 1rem 0.375rem;
+  font-weight: 600;
+}
+.delete-form input[type="email"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.delete-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-block-start: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.delete-button.primary {
+  background: var(--brand-action);
+  color: var(--on-brand);
+}
+.delete-button.secondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+.delete-button.danger {
+  background: #c9343b;
+  color: #ffffff;
+}
+.delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.delete-check {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  margin-block: 1rem;
+}
+.delete-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-block-start: 0.2rem;
+}
+.delete-message {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-subtle);
+  color: var(--text);
+}
+.delete-message.error {
+  background: #3a1a1e;
+}
+.delete-message.warn,
+.delete-preview {
+  background: var(--highlight-subtle);
+}
+.delete-message.ok {
+  background: #123323;
+}
+@media (prefers-color-scheme: light) {
+  .delete-message.error {
+    background: #fde8e8;
+  }
+  .delete-message.ok {
+    background: #e3f6ec;
+  }
+}
+.delete-preview {
+  margin-block-start: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+[hidden] {
+  display: none !important;
+}

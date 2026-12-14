@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Só este site e o Auth/Edge Functions do projeto configurado em excluir-conta.config.js. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://lsfehgvbwihrqsnehuad.supabase.co; base-uri 'none'; form-action 'none'" />
+    <meta name="description" content="Exclua a sua conta do TrackArc e os dados dela sem precisar do aplicativo." />
+    <title>Excluir conta | TrackArc</title>
+    <link rel="icon" href="assets/trackarc-favicon.png" type="image/png" sizes="48x48" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="./" aria-label="TrackArc, início">
+          <img class="brand-mark" src="assets/trackarc-icon.png" alt="" width="40" height="40" />
+          <span class="brand-name">TrackArc</span>
+        </a>
+      </div>
+    </header>
+    <main id="conteudo" class="container legal-page">
+      <h1>Excluir conta</h1>
+      <p>Esta página exclui a sua conta do <strong>TrackArc</strong>, o app para descobrir, organizar e acompanhar séries e animes, sem precisar do aplicativo. No app, o mesmo pedido fica em Perfil › Configurações › Excluir conta.</p>
+      <p id="preview" class="delete-preview" hidden>Prévia ligada ao ambiente de desenvolvimento. Não use uma conta pessoal.</p>
+
+      <div class="delete-card">
+        <strong>O que é apagado, de forma definitiva</strong>
+        <ul>
+          <li>Conta e acesso: e-mail, senha e o vínculo com o login do Google</li>
+          <li>Perfil e nome exibido</li>
+          <li>Biblioteca: títulos, status, notas e arquivados</li>
+          <li>Episódios marcados como assistidos</li>
+          <li>Listas personalizadas</li>
+          <li>Alertas de episódio e aparelhos cadastrados para notificações</li>
+          <li>Histórico de sincronização das alterações</li>
+        </ul>
+        <p>A exclusão acontece na hora e não pode ser desfeita. Os dados do modo Visitante ficam só no seu aparelho e não são enviados.</p>
+        <!-- RETENÇÃO: completar com as retenções confirmadas (registros técnicos, auditoria do login, backups) e os prazos, conforme docs/backend/account-deletion.md § 6 do repositório do app, antes de publicar. -->
+      </div>
+
+      <section id="step-verify" aria-labelledby="titulo-verificar">
+        <h2 id="titulo-verificar">1. Confirme que a conta é sua</h2>
+        <p>Enviamos um link de acesso para o e-mail da conta. Abra o link <strong>neste mesmo navegador</strong>. Esta página nunca cria uma conta nova.</p>
+        <p>Se você entra no app com o Google, use o endereço Gmail dessa conta.</p>
+        <form id="email-form" class="delete-form" novalidate>
+          <label for="email">E-mail da conta</label>
+          <input id="email" type="email" autocomplete="email" required maxlength="254" />
+          <button class="delete-button primary" type="submit" id="email-send">Enviar link de confirmação</button>
+        </form>
+        <p id="verify-msg" class="delete-message" hidden role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="step-delete" aria-labelledby="titulo-confirmar" hidden>
+        <h2 id="titulo-confirmar">2. Confirme a exclusão</h2>
+        <p>Conta: <strong id="account-email"></strong></p>
+        <label class="delete-check"><input type="checkbox" id="ack" /> <span>Entendo que a exclusão é definitiva.</span></label>
+        <button class="delete-button danger" type="button" id="delete" disabled>Excluir minha conta definitivamente</button>
+        <button class="delete-button secondary" type="button" id="switch">Usar outra conta</button>
+        <p id="delete-msg" class="delete-message" hidden role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="step-done" hidden>
+        <p class="delete-message ok"><strong>Conta excluída.</strong> A sua conta do TrackArc e os dados dela foram apagados.</p>
+        <p>Se você entrava com o Google, também pode remover o acesso do TrackArc na sua Conta do Google, em Segurança › Apps e serviços de terceiros.</p>
+      </section>
+
+      <h2>Perdeu o acesso ao e-mail?</h2>
+      <p>Escreva para <a id="support-link" href="mailto:contato.seriesanime@gmail.com">contato.seriesanime@gmail.com</a> a partir de um endereço seu, contando qual é o e-mail da conta. Podemos pedir informações para confirmar que a conta é sua antes de excluí-la. Veja também a <a href="privacidade.html#exclusao">Política de Privacidade</a>.</p>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© 2026 TrackArc</p>
+        <nav class="legal-links" aria-label="Informações legais">
+          <a href="privacidade.html">Política de Privacidade</a>
+          <a href="termos.html">Termos de Uso</a>
+          <a href="excluir-conta.html" aria-current="page">Excluir conta</a>
+        </nav>
+      </div>
+    </footer>
+    <noscript><p class="container">Esta página precisa de JavaScript. Sem ele, peça a exclusão por e-mail para contato.seriesanime@gmail.com.</p></noscript>
+    <script src="excluir-conta.config.js"></script>
+    <script src="excluir-conta.js"></script>
+  </body>
+</html>
