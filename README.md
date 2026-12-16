@@ -1,10 +1,10 @@
 # TrackArc — página pública
 
-Página estática de apresentação do **TrackArc**, um aplicativo para descobrir, organizar e acompanhar séries e animes.
+Página estática de apresentação do **TrackArc**, um aplicativo para descobrir, organizar e acompanhar séries, animes e filmes.
 
-- **Status:** em desenvolvimento.
+- **Status:** Android em teste fechado na Google Play, para participantes autorizados.
 - **Plataforma inicial:** Android, com versão para iOS planejada.
-- **Download:** ainda não disponível.
+- **Lançamento público:** pendente. Esta página não publica link de acesso ao teste fechado.
 
 A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não usa APIs, banco de dados, rastreamento ou serviços externos. Este repositório **não contém o código do aplicativo**.
 
@@ -25,9 +25,15 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 
 ## Créditos
 
-Os dados e as imagens de séries e animes do aplicativo serão fornecidos pelo [TMDB](https://www.themoviedb.org).
+Os dados e as imagens de séries, animes e filmes do aplicativo são fornecidos pelo [TMDB](https://www.themoviedb.org).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Atualização de 16/12/2026
+
+- Home com séries, animes e filmes, faixa "Android em teste fechado na Google Play" (sem link de acesso) e as funções da PROD18.
+- Política de Privacidade revisada: alertas de novos episódios (Plus), permissão de notificações, token do aparelho, Expo Push e Firebase, Excel processado no aparelho e compartilhamento por link. Termos incluem filmes.
+- Contraste da cor de destaque no tema claro ajustado para 5,52:1.
 
 ## Publicação de 14/12/2026
 
