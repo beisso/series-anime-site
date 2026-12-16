@@ -29,6 +29,12 @@ Os dados e as imagens de séries, animes e filmes do aplicativo são fornecidos 
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
+## Atualização de 16/12/2026
+
+- Home com séries, animes e filmes, faixa "Android em teste fechado na Google Play" (sem link de acesso) e as funções da PROD18.
+- Política de Privacidade revisada: alertas de novos episódios (Plus), permissão de notificações, token do aparelho, Expo Push e Firebase, Excel processado no aparelho e compartilhamento por link. Termos incluem filmes.
+- Contraste da cor de destaque no tema claro ajustado para 5,52:1.
+
 ## Publicação de 14/12/2026
 
 - As páginas públicas de política, termos e exclusão refletem o AAB PROD 17 (anúncios e alertas off; Billing habilitado para testes).
