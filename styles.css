@@ -222,6 +222,37 @@ h1 {
   font-size: 0.95rem;
 }
 
+/* Destaque do teste fechado */
+.test-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 auto 2rem;
+  max-width: 40rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--highlight);
+  border-radius: var(--radius-lg);
+  background: var(--highlight-subtle);
+  color: var(--text);
+}
+
+.test-banner strong {
+  color: var(--highlight);
+  font-size: 1.125rem;
+}
+
+.plus-badge {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--brand-subtle);
+  color: var(--brand-on-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
 /* Recursos */
 h2 {
   margin: 0;
@@ -345,7 +376,7 @@ h2 {
 
 @media (min-width: 1000px) {
   .feature-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
