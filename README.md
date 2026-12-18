@@ -12,7 +12,11 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 
 | Arquivo | Conteúdo |
 |---|---|
-| `index.html` | Página em português |
+| `index.html` | Página inicial em português |
+| `series/index.html` | Acompanhamento de séries e episódios |
+| `animes/index.html` | Organização de animes |
+| `filmes/index.html` | Lista e histórico de filmes |
+| `jogos/index.html` | Jogos eletrônicos: recurso em estudo, em breve |
 | `styles.css` | Estilos (temas claro e escuro) |
 | `assets/trackarc-icon.png` | Ícone oficial do aplicativo |
 | `assets/trackarc-favicon.png` | Ícone da aba do navegador |
@@ -22,7 +26,7 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 | `docs/retencao-e-exclusao.md` | Procedimento manual de atendimento e descarte |
 | `assets/tmdb-logo.svg` | Logotipo oficial do TMDB ("Primary short (blue)"), arquivo original sem modificação, obtido em https://www.themoviedb.org/about/logos-attribution |
 | `robots.txt` | Diretivas públicas de rastreamento e endereço do sitemap |
-| `sitemap.xml` | URLs canônicas das quatro páginas públicas |
+| `sitemap.xml` | URLs canônicas das oito páginas públicas |
 | `.nojekyll` | Publica os arquivos sem processamento do Jekyll |
 
 ## Créditos
@@ -30,6 +34,15 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 Os dados e as imagens de séries, animes e filmes do aplicativo são fornecidos pelo [TMDB](https://www.themoviedb.org).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## SEO 03 — páginas de categoria
+
+- Quatro páginas públicas em português: `/series/`, `/animes/`, `/filmes/` e `/jogos/`; conteúdo específico por intenção de busca, título, descrição, canonical, OG/Twitter e JSON-LD WebPage próprios.
+- Navegação entre categorias e home; sitemap com oito URLs. As páginas legais continuam inalteradas.
+- Android permanece em teste fechado. Jogos é uma funcionalidade em estudo, indisponível e sem data definida; nenhuma integração de catálogo ou recurso é prometido.
+- Capturas da versão Android atual ficam pendentes de seleção/validação. Não foram usadas capturas antigas do design system nem imagens simuladas.
+- Após publicação: testar todas as URLs e confirmar oito URLs descobertas no Search Console; solicitar indexação das novas páginas pertinentes. A descoberta não garante indexação.
+- Sem alteração no app, backend, cobrança, acesso ao teste ou configuração de deploy. Sem scripts externos ou analytics.
 
 ## SEO 01 — 17/12/2026
 
