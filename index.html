@@ -39,7 +39,7 @@
     <link rel="icon" href="assets/trackarc-favicon.png" type="image/png" sizes="48x48" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="site-experience home-page">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header">
@@ -60,32 +60,60 @@
     </header>
 
     <main id="conteudo">
-      <section class="hero container" aria-labelledby="titulo">
-        <p class="test-banner" role="note">
-          <strong>Android em teste fechado na Google Play</strong>
-          <span>O acesso está disponível para participantes autorizados. O lançamento público está pendente.</span>
-        </p>
-        <img class="hero-mark" src="assets/trackarc-icon.png" alt="" width="96" height="96" />
-        <h1 id="titulo">TrackArc</h1>
-        <p class="lead">Um aplicativo para descobrir, organizar e acompanhar séries, animes e filmes.</p>
-        <ul class="facts" aria-label="Situação do aplicativo">
-          <li><span class="fact-label">Status</span><span class="fact-value">Teste fechado no Android</span></li>
-          <li><span class="fact-label">Acesso</span><span class="fact-value">Participantes autorizados</span></li>
-          <li><span class="fact-label">Lançamento público</span><span class="fact-value">Pendente</span></li>
-        </ul>
-        <p class="notice" role="note">
-          Uma versão para iOS também está planejada. O aplicativo ainda <strong>não está disponível ao público</strong>. Esta página será atualizada quando houver novidades.
-        </p>
+      <div class="container landing-layout">
+      <section class="hero home-feature" aria-labelledby="titulo">
+        <div class="home-intro">
+          <img class="hero-mark" src="assets/trackarc-icon.png" alt="" width="72" height="72" />
+          <h1 id="titulo">Séries, animes e filmes, <span>tudo organizado.</span></h1>
+          <p class="lead">Descubra, organize e acompanhe séries, animes e filmes com o TrackArc.</p>
+          <a class="explore-button" href="#categorias">Explore as categorias <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
+        <aside class="home-status" aria-label="Disponibilidade do TrackArc">
+          <p class="status-label">Disponibilidade</p>
+          <h2>Android em teste fechado</h2>
+          <p>O acesso pela Google Play é exclusivo para participantes autorizados. O lançamento público está pendente.</p>
+          <div class="status-divider"></div>
+          <p class="platform-note">Uma versão para iOS também está planejada.</p>
+        </aside>
 
-      <section class="features container" aria-labelledby="categorias">
-        <h2 id="categorias">Explore o TrackArc por categoria</h2>
+      <section class="features landing-categories" aria-labelledby="categorias">
+        <h2 id="categorias">Explore por categoria</h2>
         <ul class="category-grid">
-          <li><a class="category-card" href="./series/"><h3>Séries</h3><p>Marque episódios, acompanhe temporadas e descubra de onde continuar.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="category-card" href="./animes/"><h3>Animes</h3><p>Crie listas de animes, registre episódios e acompanhe títulos em exibição.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="category-card" href="./filmes/"><h3>Filmes</h3><p>Monte sua lista de filmes para ver, registre os vistos e dê suas notas.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="category-card planned-card" href="./jogos/"><h3>Jogos <span class="soon-label">Em breve</span></h3><p>Acompanhar sua biblioteca e backlog de jogos é uma ideia em estudo. Em breve.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="category-card" href="./series/"><img class="category-thumb" src="assets/categorias/series.webp" alt="" width="1200" height="800" decoding="async" /><div class="category-card-content"><h3>Séries</h3><p>Marque episódios, acompanhe temporadas e descubra de onde continuar.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></div></a></li>
+          <li><a class="category-card" href="./animes/"><img class="category-thumb" src="assets/categorias/animes.webp" alt="" width="1200" height="800" decoding="async" /><div class="category-card-content"><h3>Animes</h3><p>Crie listas de animes, registre episódios e acompanhe títulos em exibição.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></div></a></li>
+          <li><a class="category-card" href="./filmes/"><img class="category-thumb" src="assets/categorias/filmes.webp" alt="" width="1200" height="800" decoding="async" /><div class="category-card-content"><h3>Filmes</h3><p>Monte sua lista de filmes para ver, registre os vistos e dê suas notas.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></div></a></li>
+          <li><a class="category-card planned-card" href="./jogos/"><img class="category-thumb" src="assets/categorias/jogos.webp" alt="" width="1200" height="800" decoding="async" /><div class="category-card-content"><h3>Jogos <span class="soon-label">Em breve</span></h3><p>Acompanhar sua biblioteca e backlog de jogos é uma ideia em estudo.</p><span class="category-link">Saiba mais <span aria-hidden="true">→</span></span></div></a></li>
         </ul>
+      </section>
+      </div>
+
+      <section class="features container app-showcase" aria-labelledby="veja-o-app">
+        <div class="app-showcase-heading">
+          <h2 id="veja-o-app">Veja o TrackArc em ação</h2>
+          <p class="section-intro">Na tela Descobrir, explore séries, animes e filmes, busque títulos e use filtros para encontrar o que quer acompanhar.</p>
+        </div>
+        <ul class="app-screenshot-grid">
+          <li>
+            <a class="app-screenshot-card" href="./series/">
+              <span class="product-phone"><span class="phone-screen"><img src="assets/capturas/descobrir-series.webp" alt="Tela Descobrir do TrackArc com filtro Séries, ação e melhor avaliados" width="709" height="1536" loading="lazy" decoding="async" /></span></span>
+              <span class="app-screenshot-caption">Séries <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="app-screenshot-card" href="./animes/">
+              <span class="product-phone"><span class="phone-screen"><img src="assets/capturas/descobrir-animes.webp" alt="Tela Descobrir do TrackArc com filtro Animes, ação e melhor avaliados" width="709" height="1536" loading="lazy" decoding="async" /></span></span>
+              <span class="app-screenshot-caption">Animes <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="app-screenshot-card" href="./filmes/">
+              <span class="product-phone"><span class="phone-screen"><img src="assets/capturas/descobrir-filmes.webp" alt="Tela Descobrir do TrackArc com filtro Filmes, ação e melhor avaliados" width="709" height="1536" loading="lazy" decoding="async" /></span></span>
+              <span class="app-screenshot-caption">Filmes <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="app-showcase-note">Capturas reais da versão Android. Conteúdo do catálogo sujeito à disponibilidade e atualização dos dados do TMDB.</p>
       </section>
 
       <section class="features container" aria-labelledby="recursos">

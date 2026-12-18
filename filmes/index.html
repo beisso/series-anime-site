@@ -42,7 +42,7 @@
     <link rel="icon" href="../assets/trackarc-favicon.png" type="image/png" sizes="48x48" />
     <link rel="stylesheet" href="../styles.css" />
   </head>
-  <body>
+  <body class="site-experience category-experience">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="site-header">
@@ -64,12 +64,23 @@
 
     <main id="conteudo" class="container category-page">
       <section class="category-hero" aria-labelledby="titulo">
-        <h1 id="titulo">Registre os filmes que você já assistiu</h1>
-        <p class="lead">Tenha uma lista dos filmes que deseja ver, dos que já assistiu e dos seus favoritos, sem perder suas descobertas de vista.</p>
-        <p class="test-banner" role="note">
-          <strong>Android em teste fechado na Google Play</strong>
-          <span>As funções descritas estão na versão de teste fechado para participantes autorizados. O lançamento público ainda está pendente.</span>
-        </p>
+        <div class="category-hero-copy">
+          <h1 id="titulo">Registre os filmes que você já assistiu</h1>
+          <p class="lead">Tenha uma lista dos filmes que deseja ver, dos que já assistiu e dos seus favoritos, sem perder suas descobertas de vista.</p>
+          <p class="test-banner" role="note">
+            <strong>Android em teste fechado na Google Play</strong>
+            <span>As funções descritas estão na versão de teste fechado para participantes autorizados. O lançamento público ainda está pendente.</span>
+          </p>
+          <a class="explore-button" href="#recursos">Conheça os recursos <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="category-hero-media product-hero-media">
+          <img class="product-backdrop" src="../assets/categorias/filmes.webp" alt="" width="1200" height="800" fetchpriority="high" decoding="async" />
+          <div class="product-media-shade" aria-hidden="true"></div>
+          <a class="product-phone" href="../assets/capturas/descobrir-filmes.webp" target="_blank" rel="noopener" aria-label="Ampliar captura real de Filmes do TrackArc (nova aba)">
+            <span class="phone-screen"><img src="../assets/capturas/descobrir-filmes.webp" alt="Tela Descobrir do TrackArc com filtro Filmes, ação e melhor avaliados" width="709" height="1536" decoding="async" /></span>
+          </a>
+          <figcaption>Captura real do Android · <a href="../assets/capturas/descobrir-filmes.webp" target="_blank" rel="noopener">Ampliar imagem</a></figcaption>
+        </figure>
       </section>
 
       <section class="category-section" aria-labelledby="recursos">
@@ -106,9 +117,9 @@
       <section class="category-section" aria-labelledby="outras-categorias">
         <h2 id="outras-categorias">Explore também</h2>
         <ul class="category-related">
-          <li><a href="../series/">Séries</a></li>
-          <li><a href="../animes/">Animes</a></li>
-          <li><a href="../jogos/">Jogos — em breve</a></li>
+          <li><a href="../series/"><img src="../assets/categorias/series.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /><span>Séries <span class="related-arrow" aria-hidden="true">→</span></span></a></li>
+          <li><a href="../animes/"><img src="../assets/categorias/animes.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /><span>Animes <span class="related-arrow" aria-hidden="true">→</span></span></a></li>
+          <li><a href="../jogos/"><img src="../assets/categorias/jogos.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /><span>Jogos <span class="soon-label">Em breve</span> <span class="related-arrow" aria-hidden="true">→</span></span></a></li>
         </ul>
         <p><a href="../">Conheça o aplicativo TrackArc</a></p>
       </section>
