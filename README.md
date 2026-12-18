@@ -21,6 +21,8 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 | `excluir-conta.html` | Solicitação pública de exclusão por e-mail, sem instalar o app |
 | `docs/retencao-e-exclusao.md` | Procedimento manual de atendimento e descarte |
 | `assets/tmdb-logo.svg` | Logotipo oficial do TMDB ("Primary short (blue)"), arquivo original sem modificação, obtido em https://www.themoviedb.org/about/logos-attribution |
+| `robots.txt` | Diretivas públicas de rastreamento e endereço do sitemap |
+| `sitemap.xml` | URLs canônicas das quatro páginas públicas |
 | `.nojekyll` | Publica os arquivos sem processamento do Jekyll |
 
 ## Créditos
@@ -28,6 +30,15 @@ A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não 
 Os dados e as imagens de séries, animes e filmes do aplicativo são fornecidos pelo [TMDB](https://www.themoviedb.org).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## SEO 01 — 17/12/2026
+
+- Título e descrição da home com foco em acompanhar séries, animes e filmes, preservando o status de teste fechado.
+- URLs canônicas próprias nas quatro páginas HTML, metadados Open Graph e Twitter Cards com o ícone oficial (1024 × 1024), e JSON-LD `WebSite` na home para identificação do site como TrackArc.
+- Sitemap com as páginas públicas canônicas; sem URLs de teste, subdomínios ou páginas do app. Ao publicar novas páginas indexáveis, atualizar o sitemap e verificar suas URLs canônicas.
+- Sem dados artificiais de avaliações ou preços: o markup de resultados enriquecidos `SoftwareApplication` fica para uma etapa posterior, quando houver dados reais e públicos suficientes.
+- Depois do merge e do deploy do GitHub Pages, conferir `https://trackarc.com.br/robots.txt` e `https://trackarc.com.br/sitemap.xml`, enviar o sitemap no Search Console e solicitar uma nova indexação da home após testar a URL publicada.
+- O layout, os textos legais, o acesso ao teste fechado e o aplicativo não foram alterados. Nenhum script de analytics ou rastreamento foi introduzido.
 
 ## Atualização de 16/12/2026
 
