@@ -888,3 +888,117 @@ h2 {
 @media (max-width: 350px) {
   .site-experience .landing-layout .category-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Capturas reais fornecidas pelo responsável pelo TrackArc.
+   O recorte visual oculta somente as barras do sistema; os arquivos originais são preservados. */
+.site-experience .product-hero-media {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
+  aspect-ratio: auto;
+  min-height: 0;
+  padding: clamp(1.3rem, 3.8vw, 2.5rem);
+  background: #10131d;
+}
+.site-experience .product-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.product-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(10 13 25 / 0.42), rgb(10 13 25 / 0.70));
+  z-index: -1;
+}
+.site-experience .product-phone {
+  display: block;
+  width: min(100%, 242px);
+  aspect-ratio: 709 / 1430;
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 26px;
+  border: 1px solid #626578;
+  background: #080b12;
+  box-shadow: 0 18px 38px rgb(0 0 0 / 0.42);
+}
+.site-experience .phone-screen {
+  display: block;
+  position: relative;
+  aspect-ratio: 709 / 1430;
+  overflow: hidden;
+  border-radius: 19px;
+  background: #11151e;
+}
+.site-experience .phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform: translateY(-4.8%);
+}
+.site-experience .product-hero-media .product-phone {
+  width: min(78%, 235px);
+  text-decoration: none;
+}
+.site-experience .product-hero-media figcaption {
+  color: #f5f6fa;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 5px #080b12;
+}
+.site-experience .product-hero-media figcaption a { color: #e2d9ff; }
+.site-experience .app-showcase {
+  margin-block: 0 clamp(2.5rem, 4vw, 3.5rem);
+  padding: clamp(1.2rem, 4.5vw, 3rem);
+  background: linear-gradient(160deg, var(--surface), var(--brand-subtle));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--visual-radius);
+}
+.app-showcase-heading { text-align: center; max-width: 43rem; margin-inline: auto; }
+.app-screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.2rem);
+  list-style: none;
+  padding: 0;
+  margin: 1.8rem 0 1rem;
+}
+.app-screenshot-grid li { min-width: 0; }
+.app-screenshot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-experience .app-screenshot-card .product-phone { width: min(calc(100% - 18px), 210px); }
+.app-screenshot-card:hover .app-screenshot-caption { color: var(--link); text-decoration: underline; }
+.app-screenshot-caption { font-size: 1.04rem; font-weight: 700; }
+.app-screenshot-caption span { color: var(--link); margin-left: 0.35rem; }
+.app-showcase-note { color: var(--text-secondary); text-align: center; font-size: 0.85rem; margin: 0; }
+@media (max-width: 760px) {
+  .site-experience .product-hero-media { grid-row: auto; }
+  .site-experience .product-hero-media .product-phone { width: min(74%, 220px); }
+  .app-screenshot-grid {
+    grid-template-columns: repeat(3, minmax(160px, 66%));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: start;
+    gap: 1rem;
+    padding: 0.35rem 0.35rem 1rem;
+  }
+  .app-screenshot-grid li { scroll-snap-align: start; }
+  .app-showcase-heading { text-align: left; }
+  .app-showcase-note { text-align: left; }
+}

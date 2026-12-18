@@ -40,7 +40,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 - Home com apresentação mais compacta e cartões ilustrados de categorias; páginas de séries, animes, filmes e jogos com heróis visuais, etapas em cartões e FAQ reorganizada.
 - Quatro imagens editoriais originais geradas por IA e otimizadas em WebP (1200 × 800), em `assets/categorias/`: séries (sala com TV), animes (cidade fantástica original), filmes (cinema) e jogos (controle genérico). São ilustrativas, não capturas do app.
 - Imagens locais, dimensões explícitas, texto alternativo nas imagens de conteúdo, carregamento sob demanda nas imagens secundárias e sem scripts externos. Preservados metadados, sitemap, acessos e textos legais.
-- Capturas Android atualizadas ainda pendentes. A seção Jogos permanece em estudo e indisponível.
+- Incluídas três capturas reais fornecidas pelo responsável pelo aplicativo, em `assets/capturas/descobrir-{series,animes,filmes}.webp`, preservando os arquivos originais (709 × 1536). O recorte exclusivamente visual oculta as barras do sistema. Exibidas nos destaques das páginas correspondentes e na galeria da home, com texto alternativo e atribuição ao catálogo TMDB. A seção Jogos permanece em estudo e indisponível, sem tela simulada.
 
 ## SEO 03 — páginas de categoria
 
