@@ -2,9 +2,10 @@
 
 Página estática de apresentação do **TrackArc**, um aplicativo para descobrir, organizar e acompanhar séries, animes e filmes.
 
-- **Status:** Android em teste fechado na Google Play, para participantes autorizados.
+- **Status:** Android disponível publicamente na Google Play.
 - **Plataforma inicial:** Android, com versão para iOS planejada.
-- **Lançamento público:** pendente. Esta página não publica link de acesso ao teste fechado.
+- **Download Android:** https://play.google.com/store/apps/details?id=com.maxwellcortez.seriesanimeapp
+- **iOS:** em breve, sem data confirmada.
 
 A página usa somente HTML e CSS estáticos, publicados pelo GitHub Pages. Não usa APIs, banco de dados, rastreamento ou serviços externos. Este repositório **não contém o código do aplicativo**.
 
